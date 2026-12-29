@@ -45,10 +45,13 @@ JS-only changes never need a rebuild: edit, and Metro reloads. Rebuild (`android
 |---|---|---|
 | `android:prod:emu` | Testing the real release build on the emulator | `expo run:android --variant release --no-bundler`; installs the release build as `com.shelfie.app`. |
 | `android:prod:device` | Putting the app you actually use onto your phone | Same, onto a USB device (`--device`). |
+| `android:prod:all` | Putting the release build on several phones/emulators at once | `node scripts/install-all.js`: lists the ready devices and lets you skip some (Enter = all; `-- --yes` skips the prompt), builds the release APK once (`gradlew assembleRelease`), then `adb install -r` on each chosen device. Needs `ANDROID_HOME` (or the default Windows SDK path). Doesn't prebuild. |
 | `apk` | Same as `android:prod:emu`, kept as the short name | Release build onto whichever device/emulator is connected. |
 | `android:prebuild` | After changing `app.json`, `plugins/`, or adding a native package; or when a native-level bug (theme, splash, icon, permission) doesn't match config | `expo prebuild --platform android --no-install`. **Wipes and regenerates `android/`**, so the next build is a full native rebuild (minutes). Don't run it before every install. Never set `APP_VARIANT` for it. |
 
 Installing one variant never removes the other.
+
+**Several devices (`android:prod:all`):** it installs on anything `adb devices` lists as `device`, so USB phones, emulators and Wi-Fi phones (Android 11+: Developer options → Wireless debugging, then `adb pair <ip>:<port>` and `adb connect <ip>:<port>`) all work. It lists them by model and ID and asks which to skip (type numbers like `2 3`; Enter = all). Devices shown as `unauthorized`/`offline` are skipped with a warning; accept the debugging prompt on the phone or reconnect it. Use `npm run android:prod:all -- --yes` to skip the prompt. The other `android:*:device` scripts need an interactive terminal when more than one device is connected (Expo asks which to use).
 
 Dependencies install with `legacy-peer-deps` (set in `.npmrc`) because `react-native-vision-camera-mlkit` asks for `@expo/config-plugins ^57`.
 
