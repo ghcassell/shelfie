@@ -64,6 +64,7 @@
     "android:prod:emu": "expo run:android --variant release --no-bundler",
     "android:prod:device": "expo run:android --variant release --device --no-bundler",
     "web": "expo start --web",
+    "android:prod:all": "node scripts/install-all.js",
     "apk": "expo run:android --variant release --no-bundler",
     "test": "jest",
     "typecheck": "tsc --noEmit",
